@@ -18,12 +18,12 @@ export function FloatingAudio({ active, onToggle }: FloatingAudioProps) {
         {active ? (
           <>
             <Volume2 className="w-3.5 h-3.5 text-[#5E7351]" />
-            <span>Musik: Nyala</span>
+            <span>Musik: On</span>
           </>
         ) : (
           <>
             <VolumeX className="w-3.5 h-3.5 text-[#747A58]" />
-            <span>Musik: Jeda</span>
+            <span>Musik: Off</span>
           </>
         )}
       </button>
