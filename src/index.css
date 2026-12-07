@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ivory: #F7F3EA;
+  --color-beige: #EDE6D8;
+  --color-linen: #E3DAC7;
+  --color-forest: #2B4031;
+  --color-moss: #5E7351;
+  --color-sage: #8FA382;
+  --color-olive: #747A58;
+  --color-earth: #5C4736;
+  --color-gold: #A48342;
+  --color-ink: #232B24;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F3EA;
+    color: #232B24;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F7F3EA;
+    color: #232B24;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Soft editorial paper wash transitions between watercolor scenes */
+.paper-wash-ivory {
+  background: linear-gradient(180deg, #F7F3EA 0%, #F2ECE0 50%, #F7F3EA 100%);
+}
+
+.paper-wash-sage {
+  background: linear-gradient(180deg, #F7F3EA 0%, #EDF0E6 48%, #F7F3EA 100%);
+}
+
+.paper-wash-dusk {
+  background: linear-gradient(180deg, #F7F3EA 0%, #EFE5D3 55%, #E7D9C1 100%);
+}
+
+/* Subtle natural scrollbar matching archival paper */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F2ECE0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4BBA8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8FA382;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

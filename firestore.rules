@@ -1,0 +1,151 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isWeddingOwner() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'dimasapriliann@gmail.com';
+    }
+
+    function isValidRsvp(data) {
+      return data.keys().hasAll(['name', 'status', 'guestCount', 'eventSession', 'note', 'createdAt'])
+        && data.keys().hasOnly(['name', 'status', 'guestCount', 'eventSession', 'note', 'createdAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.status in ['hadir', 'ragu', 'tidak_hadir']
+        && data.guestCount is int
+        && ((data.status == 'tidak_hadir' && data.guestCount == 0) || (data.status != 'tidak_hadir' && data.guestCount >= 1 && data.guestCount <= 5))
+        && data.eventSession in ['akad', 'resepsi', 'keduanya']
+        && data.note is string && data.note.size() <= 300
+        && data.createdAt == request.time;
+    }
+
+    function isValidWish(data) {
+      return data.keys().hasAll(['author', 'relation', 'message', 'createdAt'])
+        && data.keys().hasOnly(['author', 'relation', 'message', 'createdAt'])
+        && data.author is string && data.author.size() >= 2 && data.author.size() <= 60
+        && data.relation is string && data.relation.size() >= 1 && data.relation.size() <= 60
+        && data.message is string && data.message.size() >= 3 && data.message.size() <= 400
+        && data.createdAt == request.time;
+    }
+
+    function isValidGiftAccount(data) {
+      return data.keys().hasAll(['category', 'provider', 'accountNumber', 'accountHolder', 'detail', 'order', 'createdAt'])
+        && data.keys().hasOnly(['category', 'provider', 'accountNumber', 'accountHolder', 'detail', 'order', 'createdAt'])
+        && data.category in ['bank', 'ewallet', 'address']
+        && data.provider is string && data.provider.size() >= 2 && data.provider.size() <= 60
+        && data.accountNumber is string && data.accountNumber.size() >= 3 && data.accountNumber.size() <= 120
+        && data.accountHolder is string && data.accountHolder.size() >= 2 && data.accountHolder.size() <= 80
+        && data.detail is string && data.detail.size() <= 260
+        && data.order is int && data.order >= 0 && data.order <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGiftConfirmation(data) {
+      return data.keys().hasAll(['senderName', 'targetLabel', 'amountOrItem', 'note', 'createdAt'])
+        && data.keys().hasOnly(['senderName', 'targetLabel', 'amountOrItem', 'note', 'createdAt'])
+        && data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 80
+        && data.targetLabel is string && data.targetLabel.size() >= 2 && data.targetLabel.size() <= 80
+        && data.amountOrItem is string && data.amountOrItem.size() <= 80
+        && data.note is string && data.note.size() <= 300
+        && data.createdAt == request.time;
+    }
+
+    function isValidInvitationSettings(data) {
+      return data.keys().hasOnly([
+          'groomParents',
+          'groomOrigin',
+          'brideParents',
+          'brideOrigin',
+          'venueName',
+          'venueAddress',
+          'akadTime',
+          'resepsiTime',
+          'dressCode',
+          'guestEtiquette',
+          'audioUrl',
+          'updatedAt'
+        ])
+        && (!('groomParents' in data) || (data.groomParents is string && data.groomParents.size() <= 140))
+        && (!('groomOrigin' in data) || (data.groomOrigin is string && data.groomOrigin.size() <= 100))
+        && (!('brideParents' in data) || (data.brideParents is string && data.brideParents.size() <= 140))
+        && (!('brideOrigin' in data) || (data.brideOrigin is string && data.brideOrigin.size() <= 100))
+        && (!('venueName' in data) || (data.venueName is string && data.venueName.size() <= 120))
+        && (!('venueAddress' in data) || (data.venueAddress is string && data.venueAddress.size() <= 240))
+        && (!('akadTime' in data) || (data.akadTime is string && data.akadTime.size() <= 80))
+        && (!('resepsiTime' in data) || (data.resepsiTime is string && data.resepsiTime.size() <= 80))
+        && (!('dressCode' in data) || (data.dressCode is string && data.dressCode.size() <= 200))
+        && (!('guestEtiquette' in data) || (data.guestEtiquette is string && data.guestEtiquette.size() <= 280))
+        && (!('audioUrl' in data) || (data.audioUrl is string && data.audioUrl.size() <= 300))
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    // Connection check document (read-only)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // RSVP Kehadiran Tamu
+    match /rsvps/{rsvpId} {
+      allow list: if request.query.limit <= 100;
+      allow get: if isValidId(rsvpId);
+      allow create: if isValidId(rsvpId) && isValidRsvp(incoming());
+      allow delete: if isWeddingOwner() && isValidId(rsvpId);
+    }
+
+    // Ucapan & Doa Restu Real-time
+    match /wishes/{wishId} {
+      allow list: if request.query.limit <= 100;
+      allow get: if isValidId(wishId);
+      allow create: if isValidId(wishId) && isValidWish(incoming());
+      allow delete: if isWeddingOwner() && isValidId(wishId);
+    }
+
+    // Nomor Rekening, E-Wallet, dan Alamat Pengiriman Kado
+    match /gift_accounts/{accountId} {
+      allow list: if request.query.limit <= 20;
+      allow get: if isValidId(accountId);
+      allow create: if isWeddingOwner() && isValidId(accountId) && isValidGiftAccount(incoming()) && incoming().createdAt == request.time;
+      allow update: if isWeddingOwner()
+        && isValidId(accountId)
+        && isValidGiftAccount(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'provider', 'accountNumber', 'accountHolder', 'detail', 'order']);
+      allow delete: if isWeddingOwner() && isValidId(accountId);
+    }
+
+    // Konfirmasi Pengiriman Tanda Kasih
+    match /gift_confirmations/{confirmationId} {
+      allow list: if isWeddingOwner() && request.query.limit <= 50;
+      allow get: if isWeddingOwner() && isValidId(confirmationId);
+      allow create: if isValidId(confirmationId) && isValidGiftConfirmation(incoming());
+      allow delete: if isWeddingOwner() && isValidId(confirmationId);
+    }
+
+    // Pengaturan Dinamis Informasi Undangan (Mempelai, Lokasi, Busana, Adab, Audio)
+    match /invitation_settings/{docId} {
+      allow get: if isValidId(docId);
+      allow create, update: if isWeddingOwner() && docId == 'main' && isValidInvitationSettings(incoming());
+    }
+  }
+}

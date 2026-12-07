@@ -1,0 +1,6 @@
+{
+  "name": "Yugis & Yunita — Royal Sundanese Wedding",
+  "description": "Undangan pernikahan adat Sunda Yugis & Yunita, Minggu 17 Januari 2027, lengkap dengan gerbang kerajaan 3D interaktif, musik degung Sunda, RSVP, navigasi Google Maps, dan ucapan selamat real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

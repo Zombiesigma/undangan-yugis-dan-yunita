@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.aistudio/
+.gmp_cache/
+.playwright-cli/
+.data/
+*.webm
+r1-*.png
+r2-*.png
+wc-*.png

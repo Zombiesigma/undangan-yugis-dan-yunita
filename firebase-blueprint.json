@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "Rsvp": {
+      "title": "Rsvp",
+      "description": "Konfirmasi kehadiran tamu undangan pernikahan secara real-time.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nama lengkap tamu atau keluarga"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["hadir", "ragu", "tidak_hadir"],
+          "description": "Status kehadiran tamu"
+        },
+        "guestCount": {
+          "type": "number",
+          "description": "Jumlah tamu yang akan hadir (0 jika tidak hadir, 1-5 jika hadir/ragu)"
+        },
+        "eventSession": {
+          "type": "string",
+          "enum": ["akad", "resepsi", "keduanya"],
+          "description": "Rangkaian acara yang akan dihadiri"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Catatan kehadiran opsional"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server konfirmasi RSVP dibuat"
+        }
+      },
+      "required": ["name", "status", "guestCount", "eventSession", "note", "createdAt"]
+    },
+    "Wish": {
+      "title": "Wish",
+      "description": "Ucapan selamat dan doa restu dari tamu undangan secara real-time.",
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Nama pengirim ucapan"
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Hubungan atau asal pengirim"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 400,
+          "description": "Isi doa restu dan ucapan"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server ucapan dikirim"
+        }
+      },
+      "required": ["author", "relation", "message", "createdAt"]
+    },
+    "GiftAccount": {
+      "title": "GiftAccount",
+      "description": "Rekening bank, dompet digital, atau alamat pengiriman kado fisik milik mempelai.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["bank", "ewallet", "address"],
+          "description": "Jenis tujuan tanda kasih"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Nama bank, layanan dompet digital, atau label alamat"
+        },
+        "accountNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Nomor rekening, nomor e-wallet, atau nomor telepon penerima"
+        },
+        "accountHolder": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nama pemilik rekening atau penerima paket"
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 260,
+          "description": "Keterangan tambahan seperti cabang bank atau alamat lengkap pengiriman"
+        },
+        "order": {
+          "type": "number",
+          "description": "Urutan tampil pada halaman"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server data rekening dibuat"
+        }
+      },
+      "required": ["category", "provider", "accountNumber", "accountHolder", "detail", "order", "createdAt"]
+    },
+    "GiftConfirmation": {
+      "title": "GiftConfirmation",
+      "description": "Konfirmasi pengiriman tanda kasih atau kado dari tamu undangan.",
+      "type": "object",
+      "properties": {
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nama pengirim tanda kasih"
+        },
+        "targetLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Rekening atau alamat tujuan"
+        },
+        "amountOrItem": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Keterangan nominal atau jenis kado (opsional)"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Pesan singkat untuk mempelai"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server konfirmasi dikirim"
+        }
+      },
+      "required": ["senderName", "targetLabel", "amountOrItem", "note", "createdAt"]
+    },
+    "InvitationSettings": {
+      "title": "InvitationSettings",
+      "description": "Pengaturan dinamis profil keluarga, waktu acara, lokasi, dress code, dan catatan tambahan undangan.",
+      "type": "object",
+      "properties": {
+        "groomParents": { "type": "string", "maxLength": 140 },
+        "groomOrigin": { "type": "string", "maxLength": 100 },
+        "brideParents": { "type": "string", "maxLength": 140 },
+        "brideOrigin": { "type": "string", "maxLength": 100 },
+        "venueName": { "type": "string", "maxLength": 120 },
+        "venueAddress": { "type": "string", "maxLength": 240 },
+        "akadTime": { "type": "string", "maxLength": 80 },
+        "resepsiTime": { "type": "string", "maxLength": 80 },
+        "dressCode": { "type": "string", "maxLength": 200 },
+        "guestEtiquette": { "type": "string", "maxLength": 280 },
+        "audioUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/rsvps/{rsvpId}": {
+      "schema": { "$ref": "#/entities/Rsvp" },
+      "description": "Koleksi RSVP tamu undangan secara real-time."
+    },
+    "/wishes/{wishId}": {
+      "schema": { "$ref": "#/entities/Wish" },
+      "description": "Koleksi ucapan dan doa restu tamu secara real-time."
+    },
+    "/gift_accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/GiftAccount" },
+      "description": "Koleksi rekening bank, dompet digital, dan alamat kado mempelai."
+    },
+    "/gift_confirmations/{confirmationId}": {
+      "schema": { "$ref": "#/entities/GiftConfirmation" },
+      "description": "Koleksi konfirmasi pengiriman tanda kasih dari tamu."
+    },
+    "/invitation_settings/{docId}": {
+      "schema": { "$ref": "#/entities/InvitationSettings" },
+      "description": "Dokumen pengaturan dinamis informasi acara, keluarga, dan adab tamu."
+    }
+  }
+}
