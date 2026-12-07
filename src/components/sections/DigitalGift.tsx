@@ -156,18 +156,6 @@ export function DigitalGift({ onSubmitGiftConfirmation }: DigitalGiftProps) {
               })}
             </div>
 
-            <div className="flex items-start gap-2.5 border border-[#2B4031]/12 bg-[#FBF9F4] p-4 text-xs text-[#5C4736]">
-              <Music className="w-4 h-4 text-[#5E7351] shrink-0 mt-0.5" />
-              <p className="leading-relaxed">
-                Untuk memasang audio pribadi Anda, letakkan berkas pada{' '}
-                <span className="font-mono text-[#2B4031]">
-                  public/assets/audio/backsound.mp3
-                </span>
-                .
-              </p>
-            </div>
-          </div>
-
           {/* Real-Time Gift Confirmation */}
           <div className="lg:col-span-5 border border-[#2B4031]/18 bg-[#FBF9F4] p-6">
             <h3 className="font-display text-2xl font-medium text-[#2B4031]">
@@ -227,7 +215,7 @@ export function DigitalGift({ onSubmitGiftConfirmation }: DigitalGiftProps) {
                   htmlFor="gift-amount-item"
                   className="block text-xs font-medium text-[#2B4031] mb-1"
                 >
-                  Keterangan / Jenis Kado (Opsional)
+                  Keterangan (Opsional)
                 </label>
                 <input
                   id="gift-amount-item"
