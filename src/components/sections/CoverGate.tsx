@@ -71,9 +71,6 @@ export function CoverGate({ guestName, onOpen }: CoverGateProps) {
             >
               Buka Undangan
             </button>
-            <p className="text-xs text-[#6D7366]">
-              Ketuk tombol untuk melihat jadwal, peta lokasi, dan konfirmasi kehadiran
-            </p>
           </div>
         </div>
       </div>
