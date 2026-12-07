@@ -140,8 +140,7 @@ export function RsvpWishes({
             RSVP &amp; Dinding Ucapan
           </h2>
           <p className="text-sm sm:text-base text-[#4D574C] leading-relaxed">
-            Mohon konfirmasikan kehadiran serta titipkan doa restu Anda. Data tersinkronisasi
-            secara real-time dengan database Firebase Firestore.
+            Mohon konfirmasikan kehadiran serta titipkan doa restu Anda.
           </p>
         </div>
 
@@ -451,11 +450,11 @@ export function RsvpWishes({
 
           {wishesLoading ? (
             <p className="py-8 text-center text-sm text-[#6D7366]">
-              Menghubungkan lembar doa restu secara real-time dengan Firebase Firestore...
+              Menghubungkan lembar doa restu secara...
             </p>
           ) : wishes.length === 0 ? (
             <p className="py-8 text-center text-sm text-[#6D7366]">
-              Belum ada ucapan tersimpan di Firestore. Jadilah yang pertama menuliskan doa restu.
+              Belum ada ucapan.
             </p>
           ) : (
             <div className="divide-y divide-[#2B4031]/12 max-h-[460px] overflow-y-auto pr-1">
